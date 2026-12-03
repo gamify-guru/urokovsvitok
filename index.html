@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Свиток уроков</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Nunito:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --parchment: #f4e8d0;
+  --parchment-dark: #e8d5b5;
+  --ink: #3c2f2a;
+  --gold: #c9a227;
+  --gold-soft: #e8d48b;
+  --forest: #2d5016;
+  --forest-light: #4a7c2e;
+  --deep: #1a120b;
+  --rose: #8b3a3a;
+  --shadow: 0 8px 30px rgba(60, 47, 42, 0.18);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  background: 
+    radial-gradient(ellipse at 20% 10%, rgba(201, 162, 39, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 90%, rgba(45, 80, 22, 0.06) 0%, transparent 50%),
+    linear-gradient(180deg, #f7f0e3 0%, #efe4cc 100%);
+  color: var(--ink);
+  min-height: 100vh;
+  padding: 40px 24px 80px;
+  position: relative;
+}
+body::before {
+  content: '@gamify_guru';
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-25deg);
+  font-family: 'Cinzel', serif;
+  font-size: 8vw;
+  color: rgba(201, 162, 39, 0.07);
+  pointer-events: none;
+  z-index: 0;
+  white-space: nowrap;
+  letter-spacing: 0.1em;
+}
+.container { max-width: 1520px; margin: 0 auto; position: relative; z-index: 1; }
+header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding: 20px;
+  border: 3px double var(--gold);
+  background: rgba(244, 232, 208, 0.7);
+  border-radius: 4px;
+}
+header h1 {
+  font-family: 'Cinzel', serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--forest);
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+header p { font-style: italic; color: #5c4a3a; font-size: 1.05rem; }
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+button, .btn {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  border: none;
+  border-radius: 4px;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: all .25s ease;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+.btn-primary {
+  background: var(--forest);
+  color: #f4e8d0;
+  border: 2px solid var(--gold);
+  box-shadow: 0 4px 12px rgba(45, 80, 22, 0.3);
+}
+.btn-primary:hover { background: var(--forest-light); transform: translateY(-2px); }
+.btn-secondary {
+  background: var(--parchment);
+  color: var(--forest);
+  border: 2px solid var(--gold);
+}
+.btn-secondary:hover { background: var(--parchment-dark); }
+.btn-ghost {
+  background: transparent;
+  color: #5c4a3a;
+  border: 1px solid #c9b896;
+}
+.btn-ghost:hover { background: rgba(244, 232, 208, 0.8); }
+
+.table-wrap {
+  overflow-x: auto;
+  border: 2px solid var(--gold);
+  border-radius: 6px;
+  background: rgba(255, 250, 240, 0.85);
+  box-shadow: var(--shadow);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  min-width: 1280px;
+}
+th {
+  background: var(--forest);
+  color: #f4e8d0;
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  padding: 14px 10px;
+  text-align: left;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  border-right: 1px solid rgba(201, 162, 39, 0.4);
+}
+th:last-child { border-right: none; }
+td {
+  background: rgba(255, 250, 240, 0.6);
+  padding: 12px 10px;
+  vertical-align: top;
+  border-bottom: 1px solid #e0d0b0;
+  border-right: 1px solid #e8dcc0;
+}
+td:last-child { border-right: none; }
+tr:hover td { background: rgba(244, 232, 208, 0.9); }
+
+input, textarea, select {
+  width: 100%;
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.9rem;
+  border: 1px solid #d4c4a0;
+  border-radius: 3px;
+  padding: 8px 10px;
+  background: #fffef8;
+  color: var(--ink);
+}
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(201, 162, 39, 0.25);
+  background: white;
+}
+textarea { min-height: 64px; resize: vertical; }
+
+.goal-select { font-weight: 700; font-family: 'Cinzel', serif; font-size: 0.85rem; }
+.goal-знание { background: #e8f0e0; color: #1e3a0f; border-color: #a8c090; }
+.goal-умение { background: #f0e8d8; color: #5a3a10; border-color: #d4b890; }
+.goal-навык { background: #f5e6d0; color: #6b3a10; border-color: #e0c090; }
+.goal-рефлексия { background: #f0e0e8; color: #4a2040; border-color: #d0a0b0; }
+
+.status-row { display: flex; flex-direction: column; gap: 6px; }
+.status-played { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.85rem; }
+.stars { display: flex; gap: 3px; }
+.star { cursor: pointer; font-size: 1.25rem; color: #c9b896; transition: color .15s; }
+.star.active { color: var(--gold); }
+
+.game-cell { display: flex; flex-direction: column; gap: 6px; }
+.game-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.small-btn {
+  padding: 5px 9px;
+  font-size: 0.72rem;
+  border-radius: 3px;
+  font-family: 'Cinzel', serif;
+}
+.delete-btn {
+  background: #8b3a3a;
+  color: #f4e8d0;
+  border: none;
+  border-radius: 3px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.delete-btn:hover { background: #a04545; }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 28px;
+  font-size: 0.88rem;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(244, 232, 208, 0.9);
+  padding: 7px 14px;
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+}
+.dot { width: 11px; height: 11px; border-radius: 50%; }
+
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 18, 11, 0.55);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay.active { display: flex; }
+.modal {
+  background: #f7f0e3;
+  border: 3px double var(--gold);
+  padding: 28px;
+  max-width: 680px;
+  width: 92%;
+  max-height: 80vh;
+  overflow-y: auto;
+  border-radius: 6px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+.modal h3 { font-family: 'Cinzel', serif; color: var(--forest); margin-bottom: 12px; }
+.modal textarea { min-height: 200px; margin: 12px 0; }
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+@media print {
+  body::before { display: none; }
+  body { background: white; padding: 0; }
+  .toolbar, .legend, .delete-btn, .game-actions, .modal-overlay { display: none !important; }
+  .table-wrap { border: none; box-shadow: none; }
+  th { background: #2d5016 !important; -webkit-print-color-adjust: exact; }
+  td { background: white !important; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Свиток уроков</h1>
+    <p>День · Цель · Предмет · Тема · Игра · Статус</p>
+  </header>
+
+  <div class="toolbar">
+    <button class="btn-primary" onclick="addRow()">+ Добавить урок</button>
+    <button class="btn-secondary" onclick="exportCalendar()">Экспорт в календарь (.ics)</button>
+    <button class="btn-secondary" onclick="window.print()">Печать / PDF</button>
+    <button class="btn-ghost" onclick="clearAll()">Очистить всё</button>
+  </div>
+
+  <div class="table-wrap">
+    <table id="table">
+      <thead>
+        <tr>
+          <th style="width:8%">День</th>
+          <th style="width:11%">Цель</th>
+          <th style="width:14%">Предмет</th>
+          <th style="width:18%">Тема</th>
+          <th style="width:28%">Игра</th>
+          <th style="width:15%">Статус и заметки</th>
+          <th style="width:6%"></th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="dot" style="background:#2d5016"></div> Знание</div>
+    <div class="legend-item"><div class="dot" style="background:#8b6914"></div> Умение</div>
+    <div class="legend-item"><div class="dot" style="background:#b45309"></div> Навык</div>
+    <div class="legend-item"><div class="dot" style="background:#6b2d5b"></div> Рефлексия</div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="promptModal">
+  <div class="modal">
+    <h3>Промпт для AI</h3>
+    <textarea id="promptText" readonly></textarea>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="copyPrompt()">Скопировать</button>
+      <button class="btn-primary" onclick="closeModal()">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'svitok-urokov-v1';
+
+const subjects = [
+  "Русский язык", "Литература", "Математика", "Английский язык",
+  "История", "Обществознание", "Биология", "География",
+  "Физика", "Химия", "Информатика", "ИЗО",
+  "Музыка", "Технология", "Физкультура", "ОБЖ"
+];
+
+const gameIdeas = [
+  { name: "Mixed-Up Story", desc: "Карточки событий. Собрать по смыслу и причинно-следственным связям, без слов «сначала/потом»." },
+  { name: "Sequencing + Prove", desc: "Упорядочить шаги процесса и объяснить, почему именно такой порядок." },
+  { name: "Escape-цепочка", desc: "4 небольших задания по теме, ответ одного открывает следующее." },
+  { name: "Role-play / Decision", desc: "Ученики принимают решения от лица персонажей или исторических лиц." },
+  { name: "Hot Seat", desc: "Один ученик в центре, остальные задают вопросы по теме (без называния ключевых слов)." },
+  { name: "Timeline Builder", desc: "Карточки событий/этапов. Расставить в правильном порядке и обосновать." },
+  { name: "Story Chain", desc: "Совместное продолжение истории с обязательным использованием 3–5 ключевых понятий." },
+  { name: "Sort & Classify", desc: "Разложить карточки по категориям и объяснить критерии сортировки." },
+  { name: "Retell Challenge", desc: "Сначала работа с подсказками, потом пересказ или применение без них." },
+  { name: "Quiz Battle", desc: "Быстрые вопросы командам с возможностью «украсть» ответ." },
+  { name: "Charades / Mime", desc: "Показать понятие жестами. Класс угадывает. Отлично для терминов." },
+  { name: "Bingo по теме", desc: "Карточки с терминами или фактами. Учитель читает определения." },
+  { name: "Jeopardy-стиль", desc: "Категории и очки. Команды выбирают вопрос и отвечают." },
+  { name: "Scavenger Hunt", desc: "Поиск улик/предметов по классу или по тексту, связанных с темой." },
+  { name: "Four Corners", desc: "Углы комнаты = варианты ответа. Ученики выбирают и обсуждают." },
+  { name: "Stand Up If", desc: "Быстрые утверждения. Кто согласен — встаёт. Мгновенная обратная связь." },
+  { name: "Puzzle Relay", desc: "Эстафета: каждая команда решает часть задачи и передаёт дальше." },
+  { name: "Mystery Envelope", desc: "Конверт с уликами. Группа должна разгадать «дело» по теме урока." },
+  { name: "Draw & Guess", desc: "Рисуют понятие, остальные угадывают. Хорошо для визуальных тем." },
+  { name: "Taboo", desc: "Объяснить слово, не используя запрещённые слова из списка." },
+  { name: "Two Truths & a Lie", desc: "По теме урока: два верных факта и один ложный. Класс находит ложь." },
+  { name: "Speed Dating (пары)", desc: "Короткие диалоги в парах по ролям или вопросам, смена партнёра." },
+  { name: "Board Game Path", desc: "Простая дорожка на доске. Ходы = ответы на вопросы по теме." },
+  { name: "Card Sort Challenge", desc: "Набор карточек «причина-следствие» или «термин-определение»." },
+  { name: "Story Cubes", desc: "Кубики с картинками/словами. Составить историю, используя все символы." },
+  { name: "Escape Room Mini", desc: "3–5 замков/загадок в классе. Код от одной открывает следующую." },
+  { name: "Debate Circle", desc: "Два лагеря. Короткие аргументы по спорному вопросу темы." },
+  { name: "Gallery Walk", desc: "Постеры с вопросами/задачами по стенам. Группы ходят и отвечают." },
+  { name: "Who Am I?", desc: "Карточка на лбу. Вопросы «да/нет», чтобы угадать понятие/персонажа." },
+  { name: "Chain Reaction", desc: "Один начинает предложение, следующий продолжает, используя термин." },
+  { name: "True/False Sprint", desc: "Быстрые утверждения. Бежать в сторону «верно» или «неверно»." },
+  { name: "Concept Map Race", desc: "Команды строят схему связей по теме за ограниченное время." },
+  { name: "Interview the Expert", desc: "Один ученик — эксперт. Остальные берут интервью по теме." },
+  { name: "Silent Line-up", desc: "Выстроиться в порядке (хронология, размер, важность) без слов." },
+  { name: "Story Spine", desc: "Каркас истории. Заполнить по теме." }
+];
+
+// Автоподбор игр по цели
+const goalToGames = {
+  "Знание": ["Quiz Battle", "Bingo по теме", "Hot Seat", "Two Truths & a Lie", "Who Am I?", "Jeopardy-стиль", "True/False Sprint"],
+  "Умение": ["Mixed-Up Story", "Sequencing + Prove", "Timeline Builder", "Sort & Classify", "Role-play / Decision", "Card Sort Challenge", "Mystery Envelope"],
+  "Навык": ["Escape-цепочка", "Puzzle Relay", "Board Game Path", "Escape Room Mini", "Speed Dating (пары)", "Concept Map Race"],
+  "Рефлексия": ["Story Chain", "Retell Challenge", "Debate Circle", "Gallery Walk", "Interview the Expert", "Story Spine", "Chain Reaction"]
+};
+
+function getAutoGame(goal) {
+  const list = goalToGames[goal] || [];
+  if (!list.length) return null;
+  const name = list[Math.floor(Math.random() * list.length)];
+  return gameIdeas.findIndex(g => g.name === name);
+}
+
+function goalClass(goal) {
+  const map = {
+    'Знание': 'goal-знание',
+    'Умение': 'goal-умение',
+    'Навык': 'goal-навык',
+    'Рефлексия': 'goal-рефлексия'
+  };
+  return map[goal] || '';
+}
+
+function createRow(data = {}) {
+  const tr = document.createElement('tr');
+  const subjectOptions = subjects.map(s => 
+    `<option ${data.subject === s ? 'selected' : ''}>${s}</option>`
+  ).join('');
+  const ideaOptions = gameIdeas.map((g, i) => 
+    `<option value="${i}" ${data.ideaIndex == i ? 'selected' : ''}>${g.name}</option>`
+  ).join('');
+
+  tr.innerHTML = `
+    <td><input type="date" class="day" value="${data.day || ''}"></td>
+    <td>
+      <select class="goal-select ${goalClass(data.goal)}" onchange="onGoalChange(this)">
+        <option value="">— выбрать —</option>
+        <option ${data.goal==='Знание'?'selected':''}>Знание</option>
+        <option ${data.goal==='Умение'?'selected':''}>Умение</option>
+        <option ${data.goal==='Навык'?'selected':''}>Навык</option>
+        <option ${data.goal==='Рефлексия'?'selected':''}>Рефлексия</option>
+      </select>
+    </td>
+    <td>
+      <select class="subject-select">
+        <option value="">— предмет —</option>
+        ${subjectOptions}
+      </select>
+    </td>
+    <td><textarea class="topic" placeholder="Тема урока (учитель пишет сам)">${data.topic || ''}</textarea></td>
+    <td class="game-cell">
+      <select class="idea-select" onchange="fillGameDesc(this)">
+        <option value="">— выбрать идею —</option>
+        ${ideaOptions}
+      </select>
+      <textarea class="game" placeholder="Описание игры...">${data.game || ''}</textarea>
+      <div class="game-actions">
+        <button class="small-btn btn-secondary" onclick="randomIdea(this)">Случайная</button>
+        <button class="small-btn btn-primary" onclick="showPrompt(this)">Промпт AI</button>
+      </div>
+    </td>
+    <td>
+      <div class="status-row">
+        <label class="status-played">
+          <input type="checkbox" class="played" ${data.played ? 'checked' : ''}> Сыграно
+        </label>
+        <div class="stars" data-rating="${data.rating || 0}">
+          ${[1,2,3,4,5].map(i => `<span class="star ${i <= (data.rating||0) ? 'active' : ''}" onclick="setRating(this, ${i})">★</span>`).join('')}
+        </div>
+        <textarea class="notes" placeholder="Заметки...">${data.notes || ''}</textarea>
+      </div>
+    </td>
+    <td><button class="delete-btn" onclick="this.closest('tr').remove(); save()">✕</button></td>
+  `;
+  return tr;
+}
+
+function onGoalChange(select) {
+  updateGoalStyle(select);
+  const row = select.closest('tr');
+  const goal = select.value;
+  if (!goal) return;
+  const autoIdx = getAutoGame(goal);
+  if (autoIdx !== null && autoIdx >= 0) {
+    const ideaSelect = row.querySelector('.idea-select');
+    ideaSelect.value = autoIdx;
+    fillGameDesc(ideaSelect);
+  }
+}
+
+function updateGoalStyle(select) {
+  select.className = 'goal-select ' + goalClass(select.value);
+  save();
+}
+
+function fillGameDesc(select) {
+  const idx = select.value;
+  const row = select.closest('tr');
+  const gameField = row.querySelector('.game');
+  if (idx === '') return;
+  const idea = gameIdeas[idx];
+  const topic = row.querySelector('.topic').value.trim();
+  const subject = row.querySelector('.subject-select').value;
+  let text = `${idea.name}: ${idea.desc}`;
+  if (subject || topic) {
+    text += `\n${subject ? subject + ': ' : ''}${topic ? '«' + topic + '»' : ''}`;
+  }
+  gameField.value = text;
+  save();
+}
+
+function randomIdea(btn) {
+  const row = btn.closest('tr');
+  const select = row.querySelector('.idea-select');
+  const idx = Math.floor(Math.random() * gameIdeas.length);
+  select.value = idx;
+  fillGameDesc(select);
+}
+
+function setRating(star, value) {
+  const container = star.parentElement;
+  container.dataset.rating = value;
+  container.querySelectorAll('.star').forEach((s, i) => {
+    s.classList.toggle('active', i < value);
+  });
+  save();
+}
+
+function showPrompt(btn) {
+  const row = btn.closest('tr');
+  const subject = row.querySelector('.subject-select').value || 'предмет';
+  const topic = row.querySelector('.topic').value.trim() || 'тема урока';
+  const goal = row.querySelector('.goal-select').value || 'цель';
+  const ideaIdx = row.querySelector('.idea-select').value;
+  const idea = ideaIdx !== '' ? gameIdeas[ideaIdx] : gameIdeas[0];
+
+  const prompt = `Ты — опытный методист. Напиши готовый сценарий короткой игры для урока.
+
+Предмет: ${subject}
+Тема: ${topic}
+Цель: ${goal}
+Выбранная механика: ${idea.name}
+Суть механики: ${idea.desc}
+
+Сделай сценарий, который учитель может провести сразу:
+- длительность 8–15 минут
+- минимум подготовки
+- понятные правила в 4–6 коротких шагах
+- пример материалов (карточки, вопросы, роли или задания)
+- что делает учитель и что делают ученики
+- как завершить игру и кратко обсудить результат
+- один вариант для более сильных учеников
+
+Пиши конкретно и по делу, без общих фраз.`;
+
+  document.getElementById('promptText').value = prompt;
+  document.getElementById('promptModal').classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('promptModal').classList.remove('active');
+}
+
+function copyPrompt() {
+  const text = document.getElementById('promptText');
+  text.select();
+  navigator.clipboard.writeText(text.value).then(() => {
+    const btn = event.target;
+    const old = btn.textContent;
+    btn.textContent = 'Скопировано!';
+    setTimeout(() => btn.textContent = old, 1500);
+  });
+}
+
+function addRow(data) {
+  document.getElementById('tbody').appendChild(createRow(data));
+  save();
+}
+
+function save() {
+  const rows = [];
+  document.querySelectorAll('#tbody tr').forEach(tr => {
+    rows.push({
+      day: tr.querySelector('.day').value,
+      goal: tr.querySelector('.goal-select').value,
+      subject: tr.querySelector('.subject-select').value,
+      topic: tr.querySelector('.topic').value,
+      game: tr.querySelector('.game').value,
+      ideaIndex: tr.querySelector('.idea-select').value,
+      played: tr.querySelector('.played').checked,
+      rating: parseInt(tr.querySelector('.stars').dataset.rating || 0),
+      notes: tr.querySelector('.notes').value
+    });
+  });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
+}
+
+function load() {
+  const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  const tbody = document.getElementById('tbody');
+  tbody.innerHTML = '';
+  if (data.length === 0) {
+    addRow();
+  } else {
+    data.forEach(d => tbody.appendChild(createRow(d)));
+  }
+}
+
+function clearAll() {
+  if (confirm('Очистить всю таблицу?')) {
+    localStorage.removeItem(STORAGE_KEY);
+    document.getElementById('tbody').innerHTML = '';
+    addRow();
+  }
+}
+
+function exportCalendar() {
+  let ics = 'BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//gamify_guru//Svitok Urokov//RU\n';
+  document.querySelectorAll('#tbody tr').forEach(tr => {
+    const day = tr.querySelector('.day').value;
+    const subject = tr.querySelector('.subject-select').value;
+    const topic = tr.querySelector('.topic').value.trim();
+    const game = tr.querySelector('.game').value.trim().slice(0, 180);
+    if (!day || !topic) return;
+    const date = day.replace(/-/g, '');
+    const summary = (subject ? subject + ': ' : '') + topic;
+    ics += 'BEGIN:VEVENT\n';
+    ics += `DTSTART;VALUE=DATE:${date}\n`;
+    ics += `DTEND;VALUE=DATE:${date}\n`;
+    ics += `SUMMARY:${summary.replace(/\n/g, ' ')}\n`;
+    ics += `DESCRIPTION:${game.replace(/\n/g, ' ')}\n`;
+    ics += 'END:VEVENT\n';
+  });
+  ics += 'END:VCALENDAR';
+  const blob = new Blob([ics], { type: 'text/calendar' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'svitok-urokov.ics';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+document.addEventListener('input', e => {
+  if (e.target.closest('#tbody')) save();
+});
+
+document.getElementById('promptModal').addEventListener('click', e => {
+  if (e.target.id === 'promptModal') closeModal();
+});
+
+load();
+</script>
+</body>
+</html>
